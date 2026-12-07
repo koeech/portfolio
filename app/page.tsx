@@ -7,7 +7,7 @@ export default function Page() {
     <main id="main">
       <Hero />
       <S.About /><S.Skills /><S.Tools /><S.Projects /><S.Journey />
-      <S.Certs /><S.Process /><S.Testimonials /><S.Insights /><S.Contact />
+      <S.Process /><S.Contact />
     </main>
     <S.Footer />
   </>);

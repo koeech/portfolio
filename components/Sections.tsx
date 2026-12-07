@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
-import { ArrowUpRight, Github, Linkedin, Mail, Phone, Send, Quote, BookOpen, CircleDashed } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail, Phone, Send } from "lucide-react";
 import { Reveal, Section, IconBox } from "./ui";
-import { me, metrics, skills, tools, projects, journey, certs, process, quotes, posts } from "@/lib/content";
+import { me, metrics, skills, tools, projects, journey, process } from "@/lib/content";
 
 export function About() {
   return (
@@ -64,8 +64,8 @@ export function Tools() {
 
 export function Projects() {
   return (
-    <Section id="projects" eyebrow="Selected work" title="Projects that turn security ideas into working tools." intro="These are demo showcases. Replace them with your own case studies as they are completed.">
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <Section id="projects" eyebrow="Selected work" title="A JavaScript project from my learning journey." intro="One project, built to practise JavaScript and share what I am learning.">
+      <div className="mx-auto max-w-xl">
         {projects.map((p, i) => (
           <Reveal key={p.t} delay={(i % 3) * 0.07}>
             <article className="glass lift group relative flex h-full flex-col overflow-hidden p-6">
@@ -109,23 +109,6 @@ export function Journey() {
   );
 }
 
-export function Certs() {
-  return (
-    <Section id="certifications" eyebrow="Learning milestones" title="Technical growth, documented honestly." intro="Formal certifications are on the roadmap. These milestones show what I’m already practising.">
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {certs.map((c, i) => (
-          <Reveal key={c.t} delay={(i % 3) * 0.06}>
-            <article className="glass lift h-full p-6">
-              <div className="flex items-center justify-between"><h3 className="font-semibold">{c.t}</h3><span className="chip">{c.s}</span></div>
-              <ul className="mt-4 space-y-2 text-sm text-ink/75">{c.items.map((it) => <li key={it} className="flex gap-2"><CircleDashed size={16} className="mt-0.5 shrink-0 text-violet" aria-hidden />{it}</li>)}</ul>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
 export function Process() {
   return (
     <Section id="process" eyebrow="How I work" title="A repeatable way to solve technical problems.">
@@ -140,42 +123,6 @@ export function Process() {
   );
 }
 
-export function Testimonials() {
-  return (
-    <section id="recommendations" aria-labelledby="rec-h" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10">
-      <h2 id="rec-h" className="text-lg font-semibold">Kind words <span className="font-normal text-ink/60">(sample placeholders)</span></h2>
-      <div tabIndex={0} aria-label="Testimonials, scroll horizontally" className="mt-4 flex snap-x gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-4 md:overflow-visible">
-        {quotes.map(([q, r]) => (
-          <figure key={r} className="min-w-[75%] snap-center rounded-2xl border border-white/60 bg-white/40 p-4 text-sm md:min-w-0">
-            <blockquote className="text-ink/75">{q}</blockquote>
-            <figcaption className="mt-3 text-xs font-semibold">{r}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-export function Insights() {
-  return (
-    <Section id="insights" eyebrow="Insights" title="A notebook in progress." intro="I’m writing up what I learn in the lab. The first notes are in draft.">
-      <div className="grid gap-5 sm:grid-cols-2">
-        {posts.map(([c, t, m], i) => (
-          <Reveal key={t} delay={(i % 2) * 0.07}>
-            <article className="glass lift flex h-full items-start gap-4 p-6">
-              <IconBox><BookOpen size={20} /></IconBox>
-              <div>
-                <p className="text-sm font-semibold text-violet">{c}</p>
-                <h3 className="mt-1 font-semibold">{t}</h3>
-                <p className="mt-2 flex items-center gap-2 text-xs text-ink/65"><span className="h-1.5 w-1.5 rounded-full bg-violet" aria-hidden />In draft, {m}</p>
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-      <p className="mt-6 text-sm text-ink/70">Want to know when the first note goes up? <a href="#contact" className="font-medium text-violet underline-offset-4 hover:underline">Send me a message</a>.</p>
-    </Section>
-  );
-}
 export function Contact() {
   const [sent, setSent] = useState(false);
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
