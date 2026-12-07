@@ -1,2 +1,11 @@
 /** @type {import("next").NextConfig} */
-module.exports={reactStrictMode:true};
+const nextConfig = {
+  reactStrictMode: true,
+  output: "export",
+  basePath: "/portfolio",
+  images: {
+    unoptimized: true,
+  },
+};
+
+module.exports = nextConfig;
