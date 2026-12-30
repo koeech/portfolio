@@ -31,7 +31,7 @@ export default function HeroFallback() {
         px.set(0);
         py.set(0);
       }}
-      className="relative mx-auto aspect-square w-full max-w-md [perspective:1100px]"
+      className="relative mx-auto aspect-square w-full max-w-md overflow-hidden [perspective:1100px] sm:overflow-visible"
     >
       <motion.div style={{ rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }} className="absolute inset-0">
         <motion.div aria-hidden style={{ x: far, z: -50 }} className="absolute -inset-6 rounded-[3.5rem] bg-gradient-to-br from-violet/25 to-sky/25 blur-3xl" />
@@ -62,9 +62,9 @@ export default function HeroFallback() {
         <motion.div
           aria-hidden
           style={{ x: near, z: 90, background: "radial-gradient(circle at 30% 25%,#fff,rgb(var(--violet)/.65) 45%,rgb(var(--sky)/.85))" }}
-          className="absolute -right-4 top-6 h-20 w-20 rounded-full shadow-[0_24px_40px_-12px_rgba(91,75,214,.55)]"
+          className="absolute right-0 top-6 h-20 w-20 rounded-full shadow-[0_24px_40px_-12px_rgba(91,75,214,.55)] sm:-right-4"
         />
-        <motion.div style={{ x: near, z: 70 }} className="glass absolute -left-3 top-10 flex items-center gap-2 px-4 py-3 text-sm font-medium">
+        <motion.div style={{ x: near, z: 70 }} className="glass absolute left-0 top-10 flex items-center gap-2 px-4 py-3 text-sm font-medium sm:-left-3">
           <ShieldCheck size={18} className="text-violet" aria-hidden /> Evidence integrity verified
         </motion.div>
         <motion.div style={{ x: far, z: 50 }} className="glass absolute -right-2 bottom-12 px-5 py-3">

@@ -73,8 +73,8 @@ function OrbitNodes() {
 function Particles() {
   const ref = useRef<THREE.Points>(null);
   const positions = useMemo(() => {
-    const arr = new Float32Array(420 * 3);
-    for (let i = 0; i < 420; i++) {
+    const arr = new Float32Array(180 * 3);
+    for (let i = 0; i < 180; i++) {
       arr[i * 3] = (Math.random() - 0.5) * 10;
       arr[i * 3 + 1] = (Math.random() - 0.5) * 8;
       arr[i * 3 + 2] = (Math.random() - 0.5) * 8;
@@ -89,7 +89,7 @@ function Particles() {
   return (
     <points ref={ref}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" count={positions.length / 3} array={positions} itemSize={3} />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial size={0.028} color="#c9c4ff" transparent opacity={0.7} depthWrite={false} />
     </points>
@@ -99,7 +99,9 @@ function Particles() {
 export default function HeroScene({ pointer }: { pointer: React.MutableRefObject<{ x: number; y: number }> }) {
   return (
     <Canvas
-      dpr={[1, 1.5]}
+      dpr={[1, 1.25]}
+      frameloop="always"
+      performance={{ min: 0.5 }}
       camera={{ position: [0, 0, 5.4], fov: 42 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ width: "100%", height: "100%" }}
