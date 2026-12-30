@@ -1,25 +1,249 @@
-@tailwind base;@tailwind components;@tailwind utilities;
-html{scroll-behavior:smooth}
-body{@apply bg-mist text-ink antialiased;background-image:radial-gradient(60rem 40rem at 8% -10%,#e2dcfc,transparent 60%),radial-gradient(50rem 40rem at 100% 8%,#d3f0fa,transparent 55%),radial-gradient(50rem 36rem at 50% 100%,#e9e4fb,transparent 60%);background-attachment:fixed}
-@layer components{
-.glass{@apply rounded-3xl border border-white/70 bg-white/55 shadow-[0_10px_34px_-14px_rgba(76,60,160,.22)] backdrop-blur-xl}
-.lift{@apply transition duration-300 hover:-translate-y-1 hover:bg-white/80 hover:shadow-[0_20px_46px_-16px_rgba(76,60,160,.32)]}
-.eyebrow{@apply text-sm font-semibold text-violet}
-.btn{@apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition duration-300 hover:-translate-y-0.5}
-.chip{@apply rounded-full border border-violet/15 bg-white/70 px-3 py-1 text-xs font-medium text-ink/75}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; overflow-x: clip; }
+
+:root {
+  --ink: 18 16 28;
+  --violet: 91 75 214;
+  --sky: 14 134 180;
+  --mist: 241 240 250;
+  --glass: 255 255 255;
+  --line: 255 255 255;
 }
-:focus-visible{outline:2px solid #5b4bd6;outline-offset:3px;border-radius:10px}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes float{50%{transform:translateY(-10px)}}
-.spin-slow{animation:spin 60s linear infinite;transform-origin:200px 200px}
-.float{animation:float 6s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-:root{--ink:20 19 31;--violet:91 75 214;--sky:14 134 180;--mist:244 244 251}
-[data-theme=dark]{--ink:232 232 246;--violet:169 156 255;--sky:111 211 245;--mist:11 12 22;color-scheme:dark}
-[data-theme=dark] body{background-image:radial-gradient(60rem 40rem at 8% -10%,#2a2170,transparent 60%),radial-gradient(50rem 40rem at 100% 8%,#0b4f6b,transparent 55%),radial-gradient(50rem 36rem at 50% 100%,#1c1650,transparent 60%)}
-[data-theme=dark] .glass{@apply border-white/10 bg-white/[.06] shadow-[0_10px_40px_-12px_rgba(0,0,0,.6)]}
-[data-theme=dark] .lift:hover{background:rgba(255,255,255,.11)}
-[data-theme=dark] .chip,[data-theme=dark] .bg-white\/40,[data-theme=dark] .bg-white\/60,[data-theme=dark] .bg-white\/70{background:rgba(255,255,255,.08)}
-[data-theme=dark] .bg-white{background:rgba(255,255,255,.14)}
-[data-theme=dark] .bg-ink{background:#6d5df0}
-[data-theme=dark] input,[data-theme=dark] textarea{border-color:rgba(255,255,255,.14);color:#fff}
+
+[data-theme="dark"] {
+  --ink: 232 234 248;
+  --violet: 176 164 255;
+  --sky: 122 215 245;
+  --mist: 7 8 16;
+  --glass: 18 20 34;
+  --line: 255 255 255;
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-mist text-ink antialiased;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-image:
+    radial-gradient(70rem 42rem at 6% -12%, rgb(var(--violet) / 0.22), transparent 58%),
+    radial-gradient(54rem 40rem at 100% 0%, rgb(var(--sky) / 0.18), transparent 52%),
+    radial-gradient(48rem 36rem at 50% 110%, rgb(var(--violet) / 0.16), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgb(var(--violet) / 0.28);
+  color: rgb(var(--ink));
+}
+
+@layer components {
+  .glass {
+    position: relative;
+    border-radius: 1.75rem;
+    border: 1px solid rgb(var(--line) / 0.62);
+    background:
+      linear-gradient(180deg, rgb(var(--glass) / 0.72), rgb(var(--glass) / 0.42));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.72),
+      inset 0 -1px 0 rgb(255 255 255 / 0.08),
+      0 18px 50px -28px rgb(40 30 90 / 0.38);
+    @apply backdrop-blur-[28px] backdrop-saturate-[1.8];
+  }
+
+  .glass-strong {
+    background:
+      linear-gradient(180deg, rgb(var(--glass) / 0.82), rgb(var(--glass) / 0.55));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      0 24px 60px -28px rgb(40 30 90 / 0.42);
+  }
+
+  .lift {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.35s ease;
+  }
+
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      0 26px 56px -24px rgb(76 60 160 / 0.4);
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-violet;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition duration-300;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-white shadow-lg shadow-violet/25 hover:-translate-y-0.5 hover:shadow-violet/40;
+  }
+
+  .btn-ghost {
+    @apply btn glass !rounded-full hover:-translate-y-0.5;
+  }
+
+  .chip {
+    @apply rounded-full border border-violet/15 bg-white/70 px-3 py-1 text-xs font-medium text-ink/75;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-white/70 bg-white/60 px-4 py-3 text-sm text-ink placeholder:text-ink/45 outline-none transition;
+    backdrop-filter: blur(16px);
+  }
+
+  .field:focus {
+    border-color: rgb(var(--violet) / 0.55);
+    box-shadow: 0 0 0 4px rgb(var(--violet) / 0.12);
+  }
+}
+
+[data-theme="dark"] .glass {
+  border-color: rgb(255 255 255 / 0.12);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 22px 50px -24px rgb(0 0 0 / 0.7);
+}
+
+[data-theme="dark"] .glass-strong {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.06));
+}
+
+[data-theme="dark"] .chip,
+[data-theme="dark"] .field {
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.12);
+  color: rgb(var(--ink));
+}
+
+[data-theme="dark"] .btn-primary {
+  background: #6d5df0;
+}
+
+[data-theme="dark"] .bg-ink {
+  background: #6d5df0;
+}
+
+/* Keep the unprefixed frost filter. The production CSS pipeline was dropping it from @layer. */
+.glass,
+.field {
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+
+.field {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--violet));
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+.orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(40px);
+  opacity: 0.55;
+  animation: drift 18s ease-in-out infinite;
+}
+
+.grid-fade {
+  background-image:
+    linear-gradient(rgb(var(--ink) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ink) / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, -18px, 0) scale(1.08); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.92); opacity: 0.55; }
+  70% { transform: scale(1.08); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.spin-slow { animation: spin 60s linear infinite; transform-origin: 200px 200px; }
+.float { animation: float 6s ease-in-out infinite; }
+.pulse-ring { animation: pulse-ring 3.2s ease-out infinite; }
+
+.cursor-dot,
+.cursor-ring {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  border-radius: 999px;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: white;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(255 255 255 / 0.85);
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+}
+
+.cursor-ring.is-hot {
+  width: 56px;
+  height: 56px;
+  background: rgb(255 255 255 / 0.08);
+}
+
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * { cursor: none; }
+}
+
+@media (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .cursor-dot,
+  .cursor-ring { display: none; }
+}
